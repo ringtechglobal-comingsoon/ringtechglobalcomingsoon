@@ -1,0 +1,158 @@
+:root {
+    --primary-color: #00d2ff;
+    --secondary-color: #3a7bd5;
+    --bg-dark: #070b14;
+    --text-light: #f8fafc;
+    --glass-bg: rgba(255, 255, 255, 0.03);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+body {
+    background-color: var(--bg-dark);
+    background: radial-gradient(circle at 50% 50%, #111827 0%, #070b14 100%);
+    color: var(--text-light);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow-x: hidden;
+}
+
+.container {
+    text-align: center;
+    padding: 20px;
+    width: 100%;
+    max-width: 1000px;
+    z-index: 2;
+}
+
+/* Typography */
+.logo {
+    font-size: 2rem;
+    letter-spacing: 6px;
+    margin-bottom: 3rem;
+    font-weight: 700;
+}
+
+.logo span {
+    color: var(--primary-color);
+    font-weight: 300;
+}
+
+h2 {
+    font-size: clamp(1.8rem, 5vw, 3.5rem); /* Responsive font size */
+    margin-bottom: 1.5rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    background: linear-gradient(to right, #fff, var(--primary-color));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+p {
+    font-size: 1.1rem;
+    color: #94a3b8;
+    margin-bottom: 4rem;
+    line-height: 1.6;
+}
+
+/* Countdown Grid */
+#countdown {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap; /* Key for mobile responsiveness */
+}
+
+.time-box {
+    background: var(--glass-bg);
+    padding: 1.5rem;
+    border-radius: 12px;
+    flex: 1;
+    min-width: 120px; /* Ensures boxes don't get too small */
+    max-width: 180px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(15px);
+    transition: transform 0.3s ease;
+}
+
+.time-box:hover {
+    transform: translateY(-5px);
+    border-color: var(--primary-color);
+}
+
+.time-box span {
+    display: block;
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: var(--primary-color);
+    text-shadow: 0 0 20px rgba(0, 210, 255, 0.3);
+}
+
+.time-box p {
+    margin: 0;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    color: #fff;
+    letter-spacing: 2px;
+    margin-top: 5px;
+}
+
+/* Footer */
+.social-links {
+    margin-top: 5rem;
+}
+
+.social-links a {
+    color: #64748b;
+    text-decoration: none;
+    font-size: 0.9rem;
+    letter-spacing: 2px;
+    transition: 0.3s;
+}
+
+.social-links a:hover {
+    color: var(--primary-color);
+}
+
+/* --- MOBILE QUERIES --- */
+@media (max-width: 768px) {
+    .container {
+        padding: 40px 15px;
+    }
+
+    .logo {
+        font-size: 1.5rem;
+        margin-bottom: 2rem;
+    }
+
+    p {
+        margin-bottom: 2.5rem;
+        font-size: 1rem;
+    }
+
+    .time-box {
+        min-width: 45%; /* Shows 2 boxes per row on mobile */
+        padding: 1.2rem;
+    }
+
+    .time-box span {
+        font-size: 2rem;
+    }
+    
+    .desktop-only {
+        display: none;
+    }
+}
+
+@media (max-width: 380px) {
+    .time-box {
+        min-width: 100%; /* Stacks 1 per row on very small phones */
+    }
+}
